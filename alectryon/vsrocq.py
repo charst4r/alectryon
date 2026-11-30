@@ -62,7 +62,7 @@ class StepForwardNotification(LSPClientNotification):
         if message.method == Notifications.PROOF_VIEW:
             self.proof_view = message.params
             # FIXME: Should be included by the server as a regular message
-            self.proof_view.setdefault("struct_messages", []).extend(self.debug_messages)
+            self.proof_view.setdefault("messages", []).extend(self.debug_messages)
         elif message.method == Notifications.DEBUG_MESSAGE:
             self.debug_messages.append([5, message.params["message"]])
         elif message.method == Notifications.BLOCK_ON_ERROR:
@@ -192,8 +192,8 @@ class VsRocqOutput:
 
     @staticmethod
     def parse_proof_view(pv: JSON):
-        struct_proof = pv["struct_proof"]
-        struct_messages = [m for mv in pv["struct_messages"] if (m := VsRocqOutput.parse_message(mv))]
+        struct_proof = pv["proof"]
+        struct_messages = [m for mv in pv["messages"] if (m := VsRocqOutput.parse_message(mv))]
         goals = [VsRocqOutput.parse_goal(gv) for gv in struct_proof["goals"]] if struct_proof else []
         return struct_messages, goals
 
